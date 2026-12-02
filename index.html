@@ -11,58 +11,80 @@
 <meta property="og:title" content="Jackson Pike — Software Engineer" />
 <meta property="og:description" content="Front-end engineer at FamilySearch and BYU–Hawaii CS senior (Dec 2026). React, TypeScript, Next.js on AWS, and AI-assisted tooling." />
 <meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151A18" media="(prefers-color-scheme: dark)" />
+
+<script>
+  // Set the theme before first paint to avoid a flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="stylesheets/main.css">
-
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">jackson<span>.</span>pike</div>
-  <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#origins">origins</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-eyebrow">Technical Intern @ FamilySearch · B.S. CS, BYU–Hawaii · Dec 2026</div>
-  <h1 class="hero-name">Jackson <em>Pike</em><span class="cursor"></span></h1>
-  <p class="hero-title">Software Engineer &nbsp;/&nbsp; Systems Thinker &nbsp;/&nbsp; Builder</p>
-  <p class="hero-bio">
-    I'm a front-end engineer at <strong>FamilySearch</strong> and a <strong>CS senior at BYU–Hawaii</strong>,
-    graduating December 2026.
-    For as long as I can remember, I have had an uncontrollable desire to understand
-    how things work. The things we’ve built as humans continue to fascinate me,
-    and instills in me an innate curiosity for the unknown.
-    I've been building things with code since I was 14 —
-    not because I was told to, but because I kept running into problems that needed solving.
-  </p>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary">View My Work</a>
-    <a href="assets/Jackson_Pike_Resume.pdf" target="_blank" class="btn btn-ghost">Résumé (PDF)</a>
-    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Jackson Pike</a>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#origins">Origins</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- INTRO -->
+<section class="intro" id="top">
+  <div class="wrap">
+    <h1>Jackson Pike</h1>
+    <p class="role">Software engineer, systems thinker, builder</p>
+    <p class="lede">
+      I'm a front-end engineer at FamilySearch and a CS senior at BYU–Hawaii,
+      graduating December&nbsp;2026.
+    </p>
+    <p>
+      For as long as I can remember, I have had an uncontrollable desire to understand
+      how things work. The things we’ve built as humans continue to fascinate me,
+      and instills in me an innate curiosity for the unknown.
+      I've been building things with code since I was 14 —
+      not because I was told to, but because I kept running into problems that needed solving.
+    </p>
+    <div class="actions">
+      <a href="assets/Jackson_Pike_Resume.pdf" target="_blank" rel="noopener" class="button">Résumé (PDF)</a>
+      <a href="#projects">View my work</a>
+      <a href="#contact">Get in touch</a>
+    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about">
-  <div class="section">
-    <div class="section-header reveal">
-      <span class="section-num">01</span>
-      <h2 class="section-title">About <em>me</em></h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-text reveal">
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">About me</h2></div>
+    <div class="col">
+      <div class="prose">
         <p>
           Since May 2026 I've been a technical intern on FamilySearch's front-end team, working with the
           team's architect to rebuild <strong>Foundry Calibration</strong>, moving it from a proof of concept
@@ -77,470 +99,291 @@
           and before that I supervised teams of up to 50 at UPS. What I want to keep doing is
           building technology that helps families connect.
         </p>
-  
       </div>
 
-      <div class="about-facts reveal">
-        <div class="fact">
-          <div class="fact-label">Currently</div>
-          <div class="fact-value">Technical Intern @ <span class="accent">FamilySearch</span> · Front-End Web Development</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Graduating</div>
-          <div class="fact-value">B.S. Computer Science · December 2026 · 3.8 GPA</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Courses</div>
-          <div class="fact-value">Operating Systems · Data Structures and Algorithms · Object-Oriented I &amp; II · Computer Theory · Discrete Math I &amp; II · Advanced Web App Development · Systems Engineering · 3D Game Development · Server Administration · Mentored Research in CS</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Stack</div>
-          <div class="fact-value">TypeScript · React · Next.js · Node.js · PostgreSQL · AWS · Playwright</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Interests</div>
-          <div class="fact-value">Systems design · OOP · Artificial Intelligence · Backend Development</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Location</div>
-          <div class="fact-value">Laʻie, Hawaii</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Seeking</div>
-          <div class="fact-value"><span class="accent">Full-time software engineering role</span></div>
-        </div>
-      </div>
+      <dl class="facts">
+        <div><dt>Currently</dt><dd>Technical Intern at FamilySearch, Front-End Web Development</dd></div>
+        <div><dt>Graduating</dt><dd>B.S. Computer Science, December 2026, 3.8 GPA</dd></div>
+        <div><dt>Courses</dt><dd>Operating Systems, Data Structures and Algorithms, Object-Oriented I &amp; II, Computer Theory, Discrete Math I &amp; II, Advanced Web App Development, Systems Engineering, 3D Game Development, Server Administration, Mentored Research in CS</dd></div>
+        <div><dt>Stack</dt><dd>TypeScript, React, Next.js, Node.js, PostgreSQL, AWS, Playwright</dd></div>
+        <div><dt>Interests</dt><dd>Systems design, OOP, artificial intelligence, backend development</dd></div>
+        <div><dt>Location</dt><dd>Salt Lake City, Utah</dd></div>
+        <div><dt>Seeking</dt><dd>A full-time software engineering role</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section">
-    <div class="section-header reveal">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Work <em>experience</em></h2>
-      <div class="section-line"></div>
-    </div>
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Work experience</h2></div>
 
-    <!-- FamilySearch -->
-    <div class="project-card exp-card featured reveal">
-      <div class="project-header">
-        <div class="project-header-left">
-          <div class="project-tag-row">
-            <span class="ptag ptag-green">Internship</span>
-            <span class="ptag ptag-blue">React / TypeScript</span>
-            <span class="ptag ptag-amber">Next.js · OpenNext · AWS</span>
-            <span class="ptag ptag-purple">PostgreSQL / Kysely</span>
-          </div>
-          <div class="project-name">FamilySearch Engineering</div>
-          <div class="project-desc">
-            Technical Intern, Front-End Web Development. Rebuilding Foundry Calibration with the team's
-            architect, from proof of concept to a sanctioned serverless architecture on AWS.
-          </div>
-        </div>
-        <div class="project-meta">
-          <span class="project-year">May 2026 – Present</span>
-        </div>
+    <article class="entry">
+      <p class="entry-date">May 2026 – Present</p>
+      <div class="entry-body">
+        <h3>FamilySearch Engineering</h3>
+        <p class="entry-role">Technical Intern, Front-End Web Development</p>
+        <p>
+          Rebuilding Foundry Calibration with the team's architect, from proof of concept to a
+          sanctioned serverless architecture on AWS.
+        </p>
+        <ul>
+          <li>Owned the competency-sets feature end to end, from PRD and technical design through Jira breakdown to 25 shipped PRs, including role-scoped permissions and an in-app editor for discipline leads.</li>
+          <li>Co-developed Foundry Calibration on a six-person team: a React/TypeScript replacement for two legacy systems, used by all engineering managers and leads and slated to roll out engineering-wide.</li>
+          <li>Built mobile-first, accessible UI, including a keyboard-first calibration flow and an interactive org chart, on a shared component library.</li>
+          <li>Extended the PostgreSQL schema on the architect's core data layer, designing tables and writing type-safe Kysely migrations.</li>
+          <li>Expanded unit, integration and Playwright e2e testing, sharded CI to cut e2e runs from ~13 to ~4 minutes, and fixed security issues, including secrets leaking into deploy bundles and an open redirect.</li>
+          <li>Built team Claude Code tooling, including a skill that gives each git worktree its own dev server, mock sign-in and seeded database, and co-presented an OWASP Top 10 for LLM Applications security training to ~12 engineers.</li>
+        </ul>
+        <p class="stack"><strong>Stack:</strong> React, Next.js, TypeScript, Tailwind, shadcn/Radix, Node.js, PostgreSQL, Kysely, AWS (Lambda, Aurora, S3, SQS), SST, OpenNext, Vitest, React Testing Library, Playwright, GitHub Actions CI, Jira, Claude Code</p>
       </div>
-      <div class="project-body">
-        <div class="project-detail">
-          <div class="detail-block">
-            <h4>Highlights</h4>
-            <ul>
-              <li>Owned the competency-sets feature end to end, from PRD and technical design through Jira breakdown to 25 shipped PRs, including role-scoped permissions and an in-app editor for discipline leads.</li>
-              <li>Co-developed Foundry Calibration on a six-person team: a React/TypeScript replacement for two legacy systems, used by all engineering managers and leads and slated to roll out engineering-wide.</li>
-              <li>Built mobile-first, accessible UI, including a keyboard-first calibration flow and an interactive org chart, on a shared component library.</li>
-              <li>Extended the PostgreSQL schema on the architect's core data layer, designing tables and writing type-safe Kysely migrations.</li>
-              <li>Expanded unit, integration and Playwright e2e testing, sharded CI to cut e2e runs from ~13 to ~4 minutes, and fixed security issues, including secrets leaking into deploy bundles and an open redirect.</li>
-              <li>Built team Claude Code tooling, including a skill that gives each git worktree its own dev server, mock sign-in and seeded database, and co-presented an OWASP Top 10 for LLM Applications security training to ~12 engineers.</li>
-            </ul>
-          </div>
-          <div class="detail-block">
-            <h4>Stack</h4>
-            <ul>
-              <li>React · Next.js · TypeScript</li>
-              <li>Tailwind · shadcn / Radix</li>
-              <li>Node.js · PostgreSQL · Kysely</li>
-              <li>AWS (Lambda, Aurora, S3, SQS) · SST · OpenNext</li>
-              <li>Vitest · React Testing Library · Playwright</li>
-              <li>GitHub Actions CI · Jira · Claude Code</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    </article>
 
-    <!-- BYU-Hawaii TA -->
-    <div class="project-card exp-card featured2 reveal">
-      <div class="project-header">
-        <div class="project-header-left">
-          <div class="project-tag-row">
-            <span class="ptag ptag-blue">Teaching</span>
-            <span class="ptag ptag-green">Code Review</span>
-          </div>
-          <div class="project-name">Teaching Assistant &amp; CS Tutor</div>
-          <div class="project-desc">Brigham Young University–Hawaii, Computer Science Department</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-year">Sep 2025 – May 2026</span>
-        </div>
+    <article class="entry">
+      <p class="entry-date">Sep 2025 – May 2026</p>
+      <div class="entry-body">
+        <h3>Teaching Assistant &amp; CS Tutor</h3>
+        <p class="entry-role">Brigham Young University–Hawaii, Computer Science Department</p>
+        <ul>
+          <li>Reviewed and graded weekly assignments for ~40 students per semester across Intro to CS, Intro to OOP, Discrete Math and Intro to Web Dev, with written feedback on correctness and code quality.</li>
+          <li>Tutored in the evening CS lab, teaching systematic debugging and flagging recurring misconceptions to faculty.</li>
+          <li>Built the <a href="#ai-grading-portal">AI Grading Portal</a> to speed up my own grading; a CS professor later adapted it into his own AI grader.</li>
+        </ul>
       </div>
-      <div class="project-body">
-        <div class="project-detail exp-single">
-          <div class="detail-block">
-            <ul>
-              <li>Reviewed and graded weekly assignments for ~40 students per semester across Intro to CS, Intro to OOP, Discrete Math and Intro to Web Dev, with written feedback on correctness and code quality.</li>
-              <li>Tutored in the evening CS lab, teaching systematic debugging and flagging recurring misconceptions to faculty.</li>
-              <li>Built the <a href="#ai-grading-portal">AI Grading Portal</a> to speed up my own grading; a CS professor later adapted it into his own AI grader.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    </article>
 
-    <!-- UPS -->
-    <div class="project-card exp-card featured3 reveal">
-      <div class="project-header">
-        <div class="project-header-left">
-          <div class="project-tag-row">
-            <span class="ptag ptag-amber">Leadership</span>
-          </div>
-          <div class="project-name">Hub Operations Supervisor</div>
-          <div class="project-desc">United Parcel Service</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-year">Jul 2019 – Jul 2021</span>
-        </div>
+    <article class="entry">
+      <p class="entry-date">Jul 2019 – Jul 2021</p>
+      <div class="entry-body">
+        <h3>Hub Operations Supervisor</h3>
+        <p class="entry-role">United Parcel Service</p>
+        <ul>
+          <li>Supervised teams of up to 50, diagnosing production shortfalls to consistently meet performance targets.</li>
+        </ul>
       </div>
-      <div class="project-body">
-        <div class="project-detail exp-single">
-          <div class="detail-block">
-            <ul>
-              <li>Supervised teams of up to 50, diagnosing production shortfalls to consistently meet performance targets.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
-  <div class="section">
-    <div class="section-header reveal">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Recent <em>projects</em></h2>
-      <div class="section-line"></div>
-    </div>
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Recent projects</h2></div>
 
-    <p class="projects-intro reveal">
+    <p class="section-intro col">
       A mix of work prototypes, side projects and coursework. The pattern is the same in all of them:
       find something that doesn't work well, understand why, build something better.
     </p>
 
     <!-- Memory Viewer -->
-    <div class="project-card featured4 reveal">
-      <div class="project-card-left">
-        <div class="project-header">
-          <div class="project-header-left">
-            <div class="project-tag-row">
-              <span class="ptag ptag-purple">FamilySearch Prototype</span>
-              <span class="ptag ptag-blue">Expo / React Native</span>
-              <span class="ptag ptag-green">Node / Express · PostgreSQL</span>
-              <span class="ptag ptag-amber">Speech + LLM</span>
-            </div>
-            <div class="project-name">Memory Viewer</div>
-            <div class="project-desc">
-              A mobile app where people record family memories aloud. Built as a FamilySearch
-              prototype on a two-person team.
-            </div>
-          </div>
-          <div class="project-meta">
-            <span class="project-year">May – Jun 2026</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-insight">
-            <div class="pi-label">HOW IT WORKS</div>
-            <div class="pi-text">
-              Speak a memory into the app and it's transcribed, then mined for the <strong>names, places and
-              time periods</strong> in it. The app then asks follow-up questions out loud to draw out more of the story.
-            </div>
-          </div>
-          <div class="project-detail">
-            <div class="detail-block">
-              <h4>What I built</h4>
-              <ul>
-                <li>Co-built the Expo / React Native app</li>
-                <li>Built the Node / Express and PostgreSQL back end</li>
-                <li>Integrated Google Speech-to-Text and Text-to-Speech with the OpenAI API</li>
-                <li>Extraction of names, places and time periods, plus AI follow-up questions</li>
-              </ul>
-            </div>
-            <div class="detail-block">
-              <h4>Stack</h4>
-              <ul>
-                <li>Expo / React Native</li>
-                <li>Node.js / Express · PostgreSQL</li>
-                <li>Google Speech-to-Text &amp; Text-to-Speech</li>
-                <li>OpenAI API</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+    <article class="entry">
+      <p class="entry-date">May – Jun 2026</p>
+      <div class="entry-body">
+        <h3>Memory Viewer</h3>
+        <p class="entry-role">FamilySearch prototype, two-person team</p>
+        <p>A mobile app where people record family memories aloud.</p>
+        <h4>How it works</h4>
+        <p>
+          Speak a memory into the app and it's transcribed, then mined for the names, places and
+          time periods in it. The app then asks follow-up questions out loud to draw out more of the story.
+        </p>
+        <h4>What I built</h4>
+        <ul>
+          <li>Co-built the Expo / React Native app</li>
+          <li>Built the Node / Express and PostgreSQL back end</li>
+          <li>Integrated Google Speech-to-Text and Text-to-Speech with the OpenAI API</li>
+          <li>Extraction of names, places and time periods, plus AI follow-up questions</li>
+        </ul>
+        <p class="stack"><strong>Stack:</strong> Expo / React Native, Node.js / Express, PostgreSQL, Google Speech-to-Text &amp; Text-to-Speech, OpenAI API</p>
       </div>
-    </div>
+    </article>
 
     <!-- AI Grading Portal -->
-    <div class="project-card featured reveal" id="ai-grading-portal">
-      <div class="project-card-left">
-        <div class="project-header">
-          <div class="project-header-left">
-            <div class="project-tag-row">
-              <span class="ptag ptag-green">Side Project</span>
-              <span class="ptag ptag-blue">AI Integration</span>
-              <span class="ptag ptag-amber">Canvas LMS</span>
-              <span class="ptag ptag-purple">Python / Flask</span>
-              <span class="ptag ptag-green">Adopted by Faculty</span>
-            </div>
-            <div class="project-name">AI Grading Portal</div>
-            <div class="project-desc">
-              An AI-assisted grading workflow tool integrated with Canvas LMS —
-              built to solve a problem I ran into every week as a TA.
+    <article class="entry" id="ai-grading-portal">
+      <p class="entry-date">Sep 2025 – Feb 2026</p>
+      <div class="entry-body">
+        <h3>AI Grading Portal</h3>
+        <p class="entry-role">Side project, adopted by faculty</p>
+        <p>
+          An AI-assisted grading workflow tool integrated with Canvas LMS, built to solve a problem
+          I ran into every week as a TA.
+        </p>
+        <h4>Why it exists</h4>
+        <p>
+          As a TA, I grade student submissions for an introductory HTML and CSS course.
+          The instructor gives clear instructions and an equally clear rubric. The students develop Git and GitHub
+          competency and post their web pages live through GitHub Pages.
+        </p>
+        <p>
+          My normal workflow, while simple, was also tedious and repetitive. Scanning HTML and CSS source code - for 20+ assignments,
+          I quickly realized that this felt inefficient. So, I had an idea - build an app that could take in a student's live URL,
+          fetch the HTML and CSS source code, and scan it for the required HTML tags, css properties, etc.
+        </p>
+        <p>
+          The initial idea morphed into a full grading portal - with now full integration with Canvas by Instructure.
+          My tool pulls assignments from <strong>Canvas via API</strong>, runs them through an
+          AI model (Claude API) with rubric context, and surfaces a draft score + feedback for me to
+          review and approve. The human stays in the loop — the AI handles the first pass.
+        </p>
+        <p>
+          Finally, I can fully edit the score and feedback for each rubric criterion (pulled from Canvas), and then post
+          that final grade and feedback seamlessly back to Canvas, all without leaving the portal.
+        </p>
+        <p>
+          A CS professor later adapted it into <strong>his own AI grader, now used in several courses</strong>.
+        </p>
+        <h4>What it does</h4>
+        <ul>
+          <li>Fetches student submissions per assignment</li>
+          <li>Sends HTML and CSS source code + rubric to AI model</li>
+          <li>Returns draft grade + written feedback</li>
+          <li>Human reviews, edits, and posts back to Canvas SpeedGrader with full rubric feedback</li>
+        </ul>
+        <p class="stack"><strong>Stack:</strong> Python / Flask (locally hosted), Canvas LMS REST API, Claude API</p>
+        <p>
+          <a href="https://github.com/Jackson-Pike/cs140-ai-grade-assist-portal" target="_blank" rel="noopener" class="repo-link">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            View the source on GitHub
+          </a>
+        </p>
+      </div>
+      <div class="entry-media">
+        <div class="carousel" aria-roledescription="carousel" aria-label="AI Grading Portal screenshots">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <figure class="carousel-slide" data-caption="Live demo">
+                <video autoplay muted playsinline loop aria-label="Live demo of the AI Grading Portal">
+                  <source src="assets/ai-grading/grade-assist-demo.mp4" type="video/mp4">
+                </video>
+              </figure>
+              <figure class="carousel-slide" data-caption="Portal home: assignment selection">
+                <img src="assets/ai-grading/welcome-page.png" alt="Portal home with assignment selection" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Submissions pulled from the Canvas API">
+                <img src="assets/ai-grading/fetch-submission.png" alt="Submissions pulled from the Canvas API" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="AI auto-populates rubric criteria and feedback">
+                <img src="assets/ai-grading/rubric-autopopulation.png" alt="AI auto-populating rubric criteria and feedback" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Manual grade and feedback review">
+                <img src="assets/ai-grading/rubric_sanatized.png" alt="Reviewed grade ready to post" loading="lazy" />
+              </figure>
             </div>
           </div>
-          <div class="project-meta">
-            <span class="project-year">Sep 2025 – Feb 2026</span>
-            <a href="https://github.com/Jackson-Pike/cs140-ai-grade-assist-portal" target="_blank" class="project-repo-link">
-              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-insight">
-            <div class="pi-label">WHY IT EXISTS</div>
-            <div class="pi-text">
-              <p>As a TA, I grade student submissions for an introductory HTML and CSS course.
-              The instructor gives clear instructions and an equally clear rubric. The students develop Git and GitHub
-              competency and post their web pages live through GitHub Pages.
-
-              My normal workflow, while simple, was also tedious and repetitive. Scanning HTML and CSS source code - for 20+ assignments,
-              I quickly realized that this felt inefficient. So, I had an idea - build an app that could take in a student's live URL,
-              fetch the HTML and CSS source code, and scan it for the required HTML tags, css properties, etc.
-
-              The initial idea morphed into a full grading portal - with now full integration with Canvas by Instructure.
-              My tool pulls assignments from <strong>Canvas via API</strong>, runs them through an
-              AI model (Claude API) with rubric context, and surfaces a draft score + feedback for me to
-              review and approve. The human stays in the loop — the AI handles the first pass.
-
-              Finally, I can fully edit the score and feedback for each rubric criterion (pulled from Canvas), and then post
-              that final grade and feedback seamlessly back to Canvas, all without leaving the portal.
-
-              A CS professor later adapted it into <strong>his own AI grader, now used in several courses</strong>.
-              </p>
-            </div>
-          </div>
-          <div class="project-detail">
-            <div class="detail-block">
-              <h4>What it does</h4>
-              <ul>
-                <li>Fetches student submissions per assignment</li>
-                <li>Sends HTML and CSS source code + rubric to AI model</li>
-                <li>Returns draft grade + written feedback</li>
-                <li>Human reviews, edits, and posts back to Canvas SpeedGrader with full rubric feedback</li>
-              </ul>
-            </div>
-            <div class="detail-block">
-              <h4>Stack</h4>
-              <ul>
-                <li>Python / Flask, locally hosted</li>
-                <li>Canvas LMS REST API</li>
-                <li>Claude API (AI model integration)</li>
-              </ul>
-            </div>
+          <div class="carousel-bar">
+            <span class="carousel-caption" aria-live="polite"></span>
+            <span class="carousel-count"></span>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Next image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
           </div>
         </div>
       </div>
-      <div class="project-card-right">
-        <div class="media-carousel">
-          <div class="carousel-track">
-            <figure class="carousel-slide">
-              <video autoplay muted playsinline loop>
-                <source src="assets/ai-grading/grade-assist-demo.mp4" type="video/mp4">
-              </video>
-              <figcaption>Live demo</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/ai-grading/welcome-page.png" alt="Portal home — assignment selection" loading="lazy" />
-              <figcaption>Portal home — assignment selection</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/ai-grading/fetch-submission.png" alt="Submissions pulled from Canvas API" loading="lazy" />
-              <figcaption>Submissions pulled from Canvas API</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/ai-grading/rubric-autopopulation.png" alt="AI auto-populates rubric criteria" loading="lazy" />
-              <figcaption>AI auto-populates rubric criteria and feedback</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/ai-grading/rubric_sanatized.png" alt="Reviewed grade ready to post" loading="lazy" />
-              <figcaption>Manual grade and feedback review</figcaption>
-            </figure>
-          </div>
-          <button class="carousel-btn carousel-prev">&#8249;</button>
-          <button class="carousel-btn carousel-next">&#8250;</button>
-          <div class="carousel-dots"></div>
-        </div>
-      </div>
-    </div>
+    </article>
 
     <!-- Enrollr -->
-    <div class="project-card featured2 reveal">
-      <div class="project-card-left">
-        <div class="project-header">
-          <div class="project-header-left">
-            <div class="project-tag-row">
-              <span class="ptag ptag-blue">Class Project · CS 401</span>
-              <span class="ptag ptag-purple">Ruby on Rails (Rails 8)</span>
-              <span class="ptag ptag-red">GitHub OAuth</span>
-            </div>
-            <div class="project-name">Enrollr</div>
-            <div class="project-desc">
-              A student enrollment system built from scratch in Ruby on Rails —
-              modeled after real university course registration flows. Includes
-              course pre-requisite enforcement, multi-section offerings, role-based access control,
-              and optional GitHub OAuth for user accounts.
+    <article class="entry">
+      <p class="entry-date">2025</p>
+      <div class="entry-body">
+        <h3>Enrollr</h3>
+        <p class="entry-role">Class project, CS 401</p>
+        <p>
+          A student enrollment system built from scratch in Ruby on Rails, modeled after real
+          university course registration flows. Includes course pre-requisite enforcement,
+          multi-section offerings, role-based access control, and optional GitHub OAuth for user accounts.
+        </p>
+        <h4>The problem</h4>
+        <p>
+          Our existing university registration system is notoriously clunky. The university has been working for years
+          on migrating to a new system. However, for now the old remains. I wanted to understand the problems and challenges
+          facing them, which could perhaps explain why its taken this long to modernize, so I chose Enrollr for my semester-long
+          project for my senior-level Web App Design course.
+        </p>
+        <p>
+          Enrollr has full CRUD application handling <strong>students, courses, sections, and enrollment records</strong>
+          with role-based access for admins vs. students.
+        </p>
+        <h4>Features</h4>
+        <ul>
+          <li>Rails email/password auth and GitHub OAuth</li>
+          <li>Course catalog with section management</li>
+          <li>Enrollment / drop / capacity enforcement</li>
+          <li>Prerequisite enforcement</li>
+          <li>Avo Admin Portal</li>
+        </ul>
+        <p class="stack"><strong>Stack:</strong> Ruby on Rails 8 (MVC), PostgreSQL, Rails 8 built-in auth (has_secure_password, Session model), Bootstrap, Minitest / Rails system tests</p>
+      </div>
+      <div class="entry-media">
+        <div class="carousel" aria-roledescription="carousel" aria-label="Enrollr screenshots">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <figure class="carousel-slide" data-caption="GitHub OAuth authentication">
+                <img src="assets/enrollr/sign-in-github.png" alt="GitHub OAuth sign-in screen" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Course catalog with sections and capacity">
+                <img src="assets/enrollr/courses.png" alt="Course catalog with sections and capacity" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Course detail: sections, prerequisites, enrollment">
+                <img src="assets/enrollr/course-details.png" alt="Course detail page with sections, prerequisites and enrollment" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Prerequisite enforcement blocking an enrollment">
+                <img src="assets/enrollr/prerequisite.png" alt="Enrollment blocked by a missing prerequisite" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Student profile with enrolled courses">
+                <img src="assets/enrollr/student-profile.png" alt="Student profile listing enrolled courses" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Avo admin dashboard for full data management">
+                <img src="assets/enrollr/admin-dashboard.png" alt="Avo admin dashboard" loading="lazy" />
+              </figure>
+              <figure class="carousel-slide" data-caption="Admin profile with user management and roles">
+                <img src="assets/enrollr/admin-profile.png" alt="Admin profile with user management and roles" loading="lazy" />
+              </figure>
             </div>
           </div>
-          <div class="project-meta">
-            <span class="project-year">2025</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-insight">
-            <div class="pi-label">THE PROBLEM</div>
-            <div class="pi-text">
-              Our existing university registration system is notoriously clunky. The university has been working for years
-              on migrating to a new system. However, for now the old remains. I wanted to understand the problems and challenges
-              facing them, which could perhaps explain why its taken this long to modernize, so I chose Enrollr for my semester-long
-              project for my senior-level Web App Design course.
-
-              Enrollr has full CRUD application handling <strong>students, courses, sections, and enrollment records</strong>
-              with role-based access for admins vs. students.
-            </div>
-          </div>
-          <div class="project-detail">
-            <div class="detail-block">
-              <h4>Features</h4>
-              <ul>
-                <li>Rails email/password auth | GitHub OAuth</li>
-                <li>Course catalog with section management</li>
-                <li>Enrollment / drop / capacity enforcement</li>
-                <li>Prerequisite enforcement</li>
-                <li>Avo Admin Portal</li>
-              </ul>
-            </div>
-            <div class="detail-block">
-              <h4>Stack</h4>
-              <ul>
-                <li>Ruby on Rails (MVC)</li>
-                <li>PostgreSQL</li>
-                <li>Rails 8 built-in auth (has_secure_password, Session model)</li>
-                <li>Bootstrap</li>
-                <li>Minitests / Rails system tests</li>
-              </ul>
-            </div>
+          <div class="carousel-bar">
+            <span class="carousel-caption" aria-live="polite"></span>
+            <span class="carousel-count"></span>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Next image"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
           </div>
         </div>
       </div>
-      <div class="project-card-right">
-        <div class="media-carousel">
-          <div class="carousel-track">
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/sign-in-github.png" alt="GitHub OAuth authentication" loading="lazy" />
-              <figcaption>GitHub OAuth authentication</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/courses.png" alt="Course catalog with sections and capacity" loading="lazy" />
-              <figcaption>Course catalog with sections and capacity</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/course-details.png" alt="Course detail — sections, prerequisites, enrollment" loading="lazy" />
-              <figcaption>Course detail — sections, prerequisites, enrollment</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/prerequisite.png" alt="Prerequisite enforcement — blocked enrollment" loading="lazy" />
-              <figcaption>Prerequisite enforcement — blocked enrollment</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/student-profile.png" alt="Student profile — enrolled courses" loading="lazy" />
-              <figcaption>Student profile — enrolled courses</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/admin-dashboard.png" alt="Avo admin dashboard — full data management" loading="lazy" />
-              <figcaption>Avo admin dashboard — full data management</figcaption>
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/enrollr/admin-profile.png" alt="Admin profile — user management and roles" loading="lazy" />
-              <figcaption>Admin profile — user management and roles</figcaption>
-            </figure>
-          </div>
-          <button class="carousel-btn carousel-prev">&#8249;</button>
-          <button class="carousel-btn carousel-next">&#8250;</button>
-          <div class="carousel-dots"></div>
-        </div>
-      </div>
-    </div>
-
+    </article>
   </div>
 </section>
 
-<!-- ORIGINS / COMPUTERCRAFT -->
-<section id="origins">
-  <div class="section">
-    <div class="section-header reveal">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Where it <em>started</em></h2>
-      <div class="section-line"></div>
-    </div>
+<!-- ORIGINS -->
+<section id="origins" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Where it started</h2></div>
 
-    <p class="cc-intro reveal">
-      In 2016, I ran a modded Minecraft server. A dozen independent mods — none of which talked to each other.
-      So I built a system to connect them: <strong>monitor dashboards for reactor output, ME storage status,
-      plugin tutorials with touch-navigable pages</strong>, and a shared Lua library distributed across
-      in-game computers via pastebin at runtime. I was 14. I didn't know what software engineering was.
-      I was just solving problems.
-    </p>
+    <article class="entry">
+      <p class="entry-date">2016</p>
+      <div class="entry-body">
+        <p>
+          In 2016, I ran a modded Minecraft server. A dozen independent mods — none of which talked to each other.
+          So I built a system to connect them: monitor dashboards for reactor output, ME storage status,
+          plugin tutorials with touch-navigable pages, and a shared Lua library distributed across
+          in-game computers via pastebin at runtime. I was 14. I didn't know what software engineering was.
+          I was just solving problems.
+        </p>
 
-    <div class="cards">
-      <div class="card reveal" onclick="toggleCard(this)">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="file-dot" style="background:#4ade80"></div>
-            <div>
-              <div class="card-title">PikeLib</div>
-              <div class="card-desc">Shared utility library — distributed via pastebin at runtime</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="card-year">2016</div>
-            <div class="card-toggle">▼</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="insight">
-            <div class="insight-label">WHY IT MATTERS</div>
-            <div class="insight-text">
-              Rather than copy-pasting utility functions across every script, I extracted them into a
-              <strong>shared library with a consistent API</strong>. Scripts download it from pastebin at startup —
-              primitive package management before I knew that term existed.
-            </div>
-          </div>
-          <div class="code-wrap">
-            <div class="code-filename">📄 <span>PikeLib.lua</span> &nbsp;·&nbsp; <a href="https://pastebin.com/nXvVUSuw" target="_blank" onclick="event.stopPropagation()">pastebin: nXvVUSuw</a></div>
+        <div class="scripts">
+
+          <details class="script">
+            <summary>
+              <span class="script-title">PikeLib</span>
+              <span class="script-desc">Shared utility library, distributed via pastebin at runtime</span>
+              <span class="script-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+            </summary>
+            <div class="script-body">
+              <p>
+                Rather than copy-pasting utility functions across every script, I extracted them into a
+                shared library with a consistent API. Scripts download it from pastebin at startup —
+                primitive package management before I knew that term existed.
+              </p>
+              <div class="code">
+                <div class="code-file"><span>PikeLib.lua</span><a href="https://pastebin.com/nXvVUSuw" target="_blank" rel="noopener">pastebin: nXvVUSuw</a></div>
 <pre><span class="cmt">-- Auto-detect: no hardcoded peripheral names</span>
 <span class="kw">function</span> <span class="fn">fetchPeripheral</span>()
     <span class="kw">local</span> names = peripheral.getNames()
@@ -567,35 +410,24 @@
     mon.setCursorPos(<span class="num">1</span>, yPos)
     mon.write(<span class="fn">string.rep</span>(<span class="str">" "</span>, monX))
 <span class="kw">end</span></pre>
-          </div>
-        </div>
-      </div>
+              </div>
+            </div>
+          </details>
 
-      <div class="card reveal" onclick="toggleCard(this)">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="file-dot" style="background:#60a5fa"></div>
-            <div>
-              <div class="card-title">Turbine Control</div>
-              <div class="card-desc">Live energy dashboard for Big Reactors turbine with on/off toggle</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="card-year">2016</div>
-            <div class="card-toggle">▼</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="insight">
-            <div class="insight-label">WHY IT MATTERS</div>
-            <div class="insight-text">
-              Polled live peripheral data every second — RF/tick, rotor RPM, steam buffer.
-              A <strong>second computer handled touch input independently</strong>,
-              toggling the turbine by reading x/y coordinates against the button region.
-            </div>
-          </div>
-          <div class="code-wrap">
-            <div class="code-filename">📄 <span>Turbine_Control.lua</span></div>
+          <details class="script">
+            <summary>
+              <span class="script-title">Turbine Control</span>
+              <span class="script-desc">Live energy dashboard for a Big Reactors turbine, with an on/off toggle</span>
+              <span class="script-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+            </summary>
+            <div class="script-body">
+              <p>
+                Polled live peripheral data every second — RF/tick, rotor RPM, steam buffer.
+                A second computer handled touch input independently,
+                toggling the turbine by reading x/y coordinates against the button region.
+              </p>
+              <div class="code">
+                <div class="code-file"><span>Turbine_Control.lua</span></div>
 <pre><span class="kw">local function</span> <span class="fn">getData</span>()
   RFStored = <span class="fn">math.floor</span>(turb.getEnergyStored())
   RF       = <span class="fn">math.floor</span>(turb.getEnergyProducedLastTick())
@@ -616,35 +448,24 @@
 <span class="kw">while</span> <span class="kw">true</span> <span class="kw">do</span>
   <span class="fn">getData</span>() <span class="fn">homepage</span>() sleep(<span class="num">1</span>)
 <span class="kw">end</span></pre>
-          </div>
-        </div>
-      </div>
+              </div>
+            </div>
+          </details>
 
-      <div class="card reveal" onclick="toggleCard(this)">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="file-dot" style="background:#c084fc"></div>
-            <div>
-              <div class="card-title">ME Storage Monitor</div>
-              <div class="card-desc">Applied Energistics 2 — live bytes used, energy level, auto peripheral discovery</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="card-year">2016</div>
-            <div class="card-toggle">▼</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="insight">
-            <div class="insight-label">WHY IT MATTERS</div>
-            <div class="insight-text">
-              Used <strong>automatic peripheral discovery</strong> — iterating all connected peripherals
-              to find the ME controller by type rather than hardcoding names. Portable across setups
-              with zero config changes.
-            </div>
-          </div>
-          <div class="code-wrap">
-            <div class="code-filename">📄 <span>ME_Status.lua</span></div>
+          <details class="script">
+            <summary>
+              <span class="script-title">ME Storage Monitor</span>
+              <span class="script-desc">Applied Energistics 2: live bytes used, energy level, automatic peripheral discovery</span>
+              <span class="script-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+            </summary>
+            <div class="script-body">
+              <p>
+                Used automatic peripheral discovery — iterating all connected peripherals
+                to find the ME controller by type rather than hardcoding names. Portable across setups
+                with zero config changes.
+              </p>
+              <div class="code">
+                <div class="code-file"><span>ME_Status.lua</span></div>
 <pre><span class="kw">function</span> <span class="fn">getControl</span>()
   <span class="kw">local</span> names = peripheral.getNames()
   <span class="kw">for</span> i, name <span class="kw">in</span> <span class="fn">pairs</span>(names) <span class="kw">do</span>
@@ -662,35 +483,24 @@
   mon.write(<span class="str">"Storage: "</span><span class="op">..</span>BPct<span class="op">..</span><span class="str">"%"</span>)
   sleep(<span class="num">1</span>)
 <span class="kw">end</span></pre>
-          </div>
-        </div>
-      </div>
+              </div>
+            </div>
+          </details>
 
-      <div class="card reveal" onclick="toggleCard(this)">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="file-dot" style="background:#fbbf24"></div>
-            <div>
-              <div class="card-title">Plugin Tutorial Kiosks</div>
-              <div class="card-desc">Multi-page touch-navigable info displays for Towny and Jobs</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="card-year">2016</div>
-            <div class="card-toggle">▼</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="insight">
-            <div class="insight-label">WHY IT MATTERS</div>
-            <div class="insight-text">
-              A secondary monitor acted as a <strong>navigation sidebar</strong>, listening for touch
-              events and routing between pages. Each page was a stateless render function —
-              essentially components before I knew what components were.
-            </div>
-          </div>
-          <div class="code-wrap">
-            <div class="code-filename">📄 <span>townyinfo2.lua</span></div>
+          <details class="script">
+            <summary>
+              <span class="script-title">Plugin Tutorial Kiosks</span>
+              <span class="script-desc">Multi-page, touch-navigable info displays for Towny and Jobs</span>
+              <span class="script-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+            </summary>
+            <div class="script-body">
+              <p>
+                A secondary monitor acted as a navigation sidebar, listening for touch
+                events and routing between pages. Each page was a stateless render function —
+                essentially components before I knew what components were.
+              </p>
+              <div class="code">
+                <div class="code-file"><span>townyinfo2.lua</span></div>
 <pre><span class="kw">function</span> <span class="fn">page1</span>()
   m.clearScreen(colors.black, colors.black)
   m.writeText(<span class="num">2</span>, <span class="num">3</span>, colors.black, colors.red, <span class="str">"What is it?"</span>)
@@ -714,88 +524,61 @@
 <span class="kw">end</span>
 
 <span class="fn">page1</span>()</pre>
-          </div>
+              </div>
+            </div>
+          </details>
         </div>
-      </div>
-    </div>
 
-    <div class="spotlight reveal">
-      <div class="spotlight-label">The Through Line</div>
-      <h3>The instinct to abstract</h3>
-      <p>
-        The most telling artifact isn't any individual script — it's that I built <strong>PikeLib</strong> at all.
-        When I noticed I was rewriting the same monitor-drawing code in every file, I pulled it into a
-        shared module with a consistent API. The idea that <strong>repeated code is a problem to be solved</strong>
-        wasn't taught to me. I felt it. That instinct has followed me into every project since.
-      </p>
-      <div class="api-functions">
-        <div class="api-fn"><span class="fn-name">fetchPeripheral</span><span class="fn-args">()</span></div>
-        <div class="api-fn"><span class="fn-name">writeText</span><span class="fn-args">(x, y, bg, fg, text, mon)</span></div>
-        <div class="api-fn"><span class="fn-name">drawBars</span><span class="fn-args">(color, yPos, mon)</span></div>
-        <div class="api-fn"><span class="fn-name">clearScreen</span><span class="fn-args">(color, ecolor, mon)</span></div>
-        <div class="api-fn"><span class="fn-name">toggleRedstone</span><span class="fn-args">(side)</span></div>
+        <aside class="through-line">
+          <h3>The instinct to abstract</h3>
+          <p>
+            The most telling artifact isn't any individual script — it's that I built <strong>PikeLib</strong> at all.
+            When I noticed I was rewriting the same monitor-drawing code in every file, I pulled it into a
+            shared module with a consistent API. The idea that <strong>repeated code is a problem to be solved</strong>
+            wasn't taught to me. I felt it. That instinct has followed me into every project since.
+          </p>
+          <ul class="api" aria-label="PikeLib functions">
+            <li><span class="fn">fetchPeripheral</span><span class="fn-args">()</span></li>
+            <li><span class="fn">writeText</span><span class="fn-args">(x, y, bg, fg, text, mon)</span></li>
+            <li><span class="fn">drawBars</span><span class="fn-args">(color, yPos, mon)</span></li>
+            <li><span class="fn">clearScreen</span><span class="fn-args">(color, ecolor, mon)</span></li>
+            <li><span class="fn">toggleRedstone</span><span class="fn-args">(side)</span></li>
+          </ul>
+        </aside>
       </div>
-    </div>
-
+    </article>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="section">
-    <div class="section-header reveal">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Get in <em>touch</em></h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-text reveal">
-        <p>
-          I'm actively looking for a <strong>full-time software engineering role</strong>.
-        </p>
-      </div>
-
-      <div class="contact-links reveal">
-        <a href="mailto:jacksonmpike@gmail.com" class="contact-link">
-          <div class="cl-platform">Email</div>
-          <div class="cl-value">jacksonmpike@gmail.com</div>
-          <div class="cl-arrow">↗</div>
-        </a>
-        <a href="https://github.com/Jackson-Pike" target="_blank" class="contact-link">
-          <div class="cl-platform">GitHub</div>
-          <div class="cl-value">github.com/Jackson-Pike</div>
-          <div class="cl-arrow">↗</div>
-        </a>
-        <a href="https://www.linkedin.com/in/jacksonmpike/" target="_blank" class="contact-link">
-          <div class="cl-platform">LinkedIn</div>
-          <div class="cl-value">linkedin.com/in/jacksonmpike/</div>
-          <div class="cl-arrow">↗</div>
-        </a>
-        <a href="assets/Jackson_Pike_Resume.pdf" target="_blank" class="contact-link">
-          <div class="cl-platform">Résumé</div>
-          <div class="cl-value">Jackson_Pike_Resume.pdf</div>
-          <div class="cl-arrow">↗</div>
-        </a>
-      </div>
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Get in touch</h2></div>
+    <div class="col">
+      <p class="prose">I'm actively looking for a <strong>full-time software engineering role</strong>.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:jacksonmpike@gmail.com"><span class="label">Email</span><span class="value">jacksonmpike@gmail.com</span></a></li>
+        <li><a href="https://github.com/Jackson-Pike" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="value">github.com/Jackson-Pike</span></a></li>
+        <li><a href="https://www.linkedin.com/in/jacksonmpike/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/jacksonmpike</span></a></li>
+        <li><a href="assets/Jackson_Pike_Resume.pdf" target="_blank" rel="noopener"><span class="label">Résumé</span><span class="value">Jackson_Pike_Resume.pdf</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<footer>
-  <span>Jackson Pike · BYU–Hawaii · CS 2026</span>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p class="col">Jackson Pike, BYU–Hawaii, CS 2026</p></div>
 </footer>
 
 <!-- CREEPER EASTER EGG -->
 <div id="creeper-overlay" aria-hidden="true">
   <svg class="creeper-face" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
     <rect width="8" height="8" fill="#4ade80"/>
-    <!-- eyes -->
     <rect x="1" y="1" width="2" height="2" fill="#0b0d10"/>
     <rect x="5" y="1" width="2" height="2" fill="#0b0d10"/>
-    <!-- nose -->
     <rect x="3" y="3" width="2" height="1" fill="#0b0d10"/>
-    <!-- mouth -->
     <rect x="2" y="4" width="4" height="1" fill="#0b0d10"/>
     <rect x="2" y="5" width="1" height="1" fill="#0b0d10"/>
     <rect x="5" y="5" width="1" height="1" fill="#0b0d10"/>
@@ -806,100 +589,103 @@
 </div>
 
 <script>
-  // Carousel
-  document.querySelectorAll('.media-carousel').forEach(carousel => {
-    const track = carousel.querySelector('.carousel-track');
-    const slides = carousel.querySelectorAll('.carousel-slide');
-    const dotsEl = carousel.querySelector('.carousel-dots');
-    let current = 0;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    slides.forEach((_, i) => {
-      const dot = document.createElement('span');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.addEventListener('click', () => goTo(i));
-      dotsEl.appendChild(dot);
+  // Theme toggle
+  (function () {
+    const root = document.documentElement;
+    const btn = document.querySelector('.theme-toggle');
+    const label = () => btn.setAttribute('aria-label',
+      root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    label();
+    btn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      label();
     });
+    // Follow the system setting until the visitor picks one.
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (_) {}
+      if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; label(); }
+    });
+  })();
+
+  // Header rule appears once the page scrolls
+  (function () {
+    const header = document.querySelector('.site-header');
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+
+  // Carousels
+  document.querySelectorAll('.carousel').forEach((carousel) => {
+    const track = carousel.querySelector('.carousel-track');
+    const slides = [...carousel.querySelectorAll('.carousel-slide')];
+    const caption = carousel.querySelector('.carousel-caption');
+    const count = carousel.querySelector('.carousel-count');
+    let current = 0;
 
     function goTo(n) {
       current = (n + slides.length) % slides.length;
       track.style.transform = `translateX(-${current * 100}%)`;
-      carousel.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      slides.forEach((s, i) => s.setAttribute('aria-hidden', i !== current));
+      caption.textContent = slides[current].dataset.caption;
+      count.textContent = `${current + 1} of ${slides.length}`;
     }
 
     carousel.querySelector('.carousel-prev').addEventListener('click', () => goTo(current - 1));
     carousel.querySelector('.carousel-next').addEventListener('click', () => goTo(current + 1));
-
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+    goTo(0);
   });
 
-  // Lightbox (images + video from carousel slides)
-  (function() {
-    const overlay = document.createElement('div');
-    overlay.className = 'lightbox-overlay';
-    const lbImg = document.createElement('img');
-    const lbVideo = document.createElement('video');
-    lbVideo.controls = true;
-    lbVideo.style.display = 'none';
-    overlay.appendChild(lbImg);
-    overlay.appendChild(lbVideo);
-    document.body.appendChild(overlay);
-
-    function close() {
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
-      lbVideo.pause();
-      lbVideo.src = '';
-      lbImg.style.display = '';
-      lbVideo.style.display = 'none';
-    }
-
-    document.addEventListener('click', function(e) {
-      const slide = e.target.closest('.carousel-slide');
-      if (!slide) return;
-      if (e.target.tagName === 'IMG') {
-        lbImg.src = e.target.src;
-        lbImg.alt = e.target.alt;
-        lbImg.style.display = '';
-        lbVideo.style.display = 'none';
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      } else if (e.target.tagName === 'VIDEO') {
-        lbVideo.src = e.target.querySelector('source').src;
-        lbVideo.style.display = '';
-        lbImg.style.display = 'none';
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        lbVideo.play();
-      }
-    });
-
-    overlay.addEventListener('click', function(e) {
-      if (e.target === overlay) close();
-    });
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') close();
-    });
-  })();
-
-  // CC card toggle
-  function toggleCard(card) {
-    const wasActive = card.classList.contains('active');
-    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-    if (!wasActive) card.classList.add('active');
+  if (reduceMotion) {
+    document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   }
 
+  // Lightbox for carousel images and video
+  (function () {
+    const overlay = document.createElement('div');
+    overlay.className = 'lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Enlarged media. Press Escape to close.');
+    const img = document.createElement('img');
+    const video = document.createElement('video');
+    video.controls = true;
+    overlay.append(img, video);
+    document.body.appendChild(overlay);
 
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
+    function open(kind, src, alt) {
+      img.hidden = kind !== 'img';
+      video.hidden = kind !== 'video';
+      if (kind === 'img') { img.src = src; img.alt = alt || ''; }
+      else { video.src = src; video.play(); }
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      if (!overlay.classList.contains('active')) return;
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      video.pause();
+      video.removeAttribute('src');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.carousel-slide')) return;
+      if (e.target.tagName === 'IMG') open('img', e.target.src, e.target.alt);
+      else if (e.target.tagName === 'VIDEO') open('video', e.target.querySelector('source').src);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
 
   // Konami code easter egg
   const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
@@ -914,33 +700,27 @@
   });
 
   function triggerCreeper() {
-    // Synthesize hiss with Web Audio API
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const len = Math.floor(ctx.sampleRate * 1.8);
       const buf = ctx.createBuffer(1, len, ctx.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-
       const src = ctx.createBufferSource();
       src.buffer = buf;
-
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.value = 900;
       filter.Q.value = 0.4;
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.35, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
-
       src.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       src.start();
     } catch (_) {}
 
-    // Show overlay
     const overlay = document.getElementById('creeper-overlay');
     overlay.classList.remove('active');
     void overlay.offsetWidth;
